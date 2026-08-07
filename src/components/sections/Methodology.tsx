@@ -2,7 +2,7 @@ import { useState } from "react";
 import { METHODOLOGY_STEPS, TRAINING_PILLARS } from "../../data/site";
 import { ArrowIcon, MethodIcon } from "../icons";
 import { EyebrowLine } from "../EyebrowLine";
-import { MediaCard } from "../MediaCard";
+import { SignoWatermark } from "../brand/MovesLogo";
 import { Reveal } from "../Reveal";
 
 export function Methodology() {
@@ -52,7 +52,16 @@ export function Methodology() {
 
         <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <Reveal className="lg:col-span-5">
-            <MediaCard label="Treinamento híbrido em ação" play className="h-full" />
+            <div className="grain relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-2xl border border-lime/15 bg-gradient-to-br from-forest-700 via-forest-800 to-[#0E1A12] p-8">
+              <SignoWatermark className="opacity-60" opacityClassName="opacity-[0.12]" />
+              <span className="eyebrow text-lime/80">Metodologia MOVES</span>
+              <p className="display text-[clamp(1.7rem,3vw,2.4rem)] leading-[1.05] text-cream">
+                Seu treino não é <span className="text-lime">cópia de ninguém.</span>
+              </p>
+              <p className="max-w-sm text-sm leading-relaxed text-cream/60">
+                Cada plano nasce da sua avaliação, do seu esporte e da sua rotina — e muda toda semana com você.
+              </p>
+            </div>
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-7">

@@ -23,13 +23,30 @@ export function MediaCard({
 }: MediaCardProps) {
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const hasExplicitHeight = className.includes("h-full") || className.includes("h-");
   const style = hasExplicitHeight ? {} : { aspectRatio: tall ? "3 / 4" : "16 / 10" };
   const hasMedia = Boolean(videoSrc || imageSrc) && !failed;
   const isVideo = hasMedia && Boolean(videoSrc);
+
+  // Tenta iniciar com som; navegadores bloqueiam autoplay com áudio sem
+  // interação prévia, então cai para mudo automaticamente se for recusado.
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!isVideo || !el) return;
+    el.muted = false;
+    const attempt = el.play();
+    if (attempt && typeof attempt.then === "function") {
+      attempt.catch(() => {
+        el.muted = true;
+        setMuted(true);
+        el.play().catch(() => {});
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isVideo]);
 
   useEffect(() => {
     if (!isVideo || !videoRef.current) return;
@@ -39,6 +56,15 @@ export function MediaCard({
       videoRef.current.pause();
     }
   }, [playing, isVideo]);
+
+  const toggleMute = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    const el = videoRef.current;
+    if (!el) return;
+    const next = !el.muted;
+    el.muted = next;
+    setMuted(next);
+  };
 
   return (
     <div
@@ -54,8 +80,6 @@ export function MediaCard({
           className="absolute inset-0 h-full w-full object-cover"
           src={videoSrc}
           poster={poster}
-          autoPlay
-          muted={muted}
           loop
           playsInline
           onError={() => setFailed(true)}
@@ -110,10 +134,7 @@ export function MediaCard({
         {isVideo && (
           <button
             type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              setMuted((current) => !current);
-            }}
+            onClick={toggleMute}
             className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-900/60 text-cream backdrop-blur transition hover:bg-forest-900/80"
             aria-label={muted ? "Ativar som" : "Silenciar vídeo"}
           >
