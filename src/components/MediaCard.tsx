@@ -131,16 +131,28 @@ export function MediaCard({
 
       <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
         <span className="font-archivo text-xs uppercase tracking-[0.2em] text-cream/55">{label}</span>
-        {isVideo && (
-          <button
-            type="button"
-            onClick={toggleMute}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-900/60 text-cream backdrop-blur transition hover:bg-forest-900/80"
-            aria-label={muted ? "Ativar som" : "Silenciar vídeo"}
-          >
-            {muted ? <VolumeOffIcon className="h-4 w-4" /> : <VolumeOnIcon className="h-4 w-4" />}
-          </button>
-        )}
+        {isVideo &&
+          (muted ? (
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="relative flex shrink-0 items-center gap-2 rounded-full bg-lime px-4 py-2.5 font-archivo text-xs font-bold uppercase tracking-[0.08em] text-forest-800 transition hover:-translate-y-0.5"
+              aria-label="Ativar som"
+            >
+              <span className="absolute inset-0 -z-10 animate-pulse-ring rounded-full bg-lime" />
+              <VolumeOffIcon className="h-4 w-4" />
+              Ativar som
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={toggleMute}
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-900/60 text-cream backdrop-blur transition hover:bg-forest-900/80"
+              aria-label="Silenciar vídeo"
+            >
+              <VolumeOnIcon className="h-4 w-4" />
+            </button>
+          ))}
       </div>
     </div>
   );
