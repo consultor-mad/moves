@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { PlayIcon } from "./icons";
+import { useEffect, useRef, useState } from "react";
+import { PlayIcon, VolumeOffIcon, VolumeOnIcon } from "./icons";
 import { SignoWatermark } from "./brand/MovesLogo";
 
 type MediaCardProps = {
@@ -22,22 +22,40 @@ export function MediaCard({
   poster,
 }: MediaCardProps) {
   const [failed, setFailed] = useState(false);
+  const [playing, setPlaying] = useState(true);
+  const [muted, setMuted] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
   const hasExplicitHeight = className.includes("h-full") || className.includes("h-");
   const style = hasExplicitHeight ? {} : { aspectRatio: tall ? "3 / 4" : "16 / 10" };
   const hasMedia = Boolean(videoSrc || imageSrc) && !failed;
+  const isVideo = hasMedia && Boolean(videoSrc);
+
+  useEffect(() => {
+    if (!isVideo || !videoRef.current) return;
+    if (playing) {
+      videoRef.current.play().catch(() => {});
+    } else {
+      videoRef.current.pause();
+    }
+  }, [playing, isVideo]);
 
   return (
     <div
-      className={`group relative w-full max-w-full overflow-hidden rounded-2xl border border-lime/15 grain ${className}`}
+      className={`group relative w-full max-w-full overflow-hidden rounded-2xl border border-lime/15 grain ${className} ${isVideo ? "cursor-pointer" : ""}`}
       style={style}
+      onClick={isVideo ? () => setPlaying((current) => !current) : undefined}
+      role={isVideo ? "button" : undefined}
+      aria-label={isVideo ? (playing ? "Pausar vídeo" : "Reproduzir vídeo") : undefined}
     >
-      {hasMedia && videoSrc ? (
+      {isVideo ? (
         <video
+          ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover"
           src={videoSrc}
           poster={poster}
           autoPlay
-          muted
+          muted={muted}
           loop
           playsInline
           onError={() => setFailed(true)}
@@ -63,13 +81,23 @@ export function MediaCard({
       )}
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0E1A12] via-[#0E1A12]/40 to-transparent" />
 
-      {play && !(hasMedia && videoSrc) && (
-        <div className="absolute inset-0 grid place-items-center">
-          <span className="relative grid h-16 w-16 place-items-center rounded-full bg-lime text-forest-800 transition group-hover:scale-105">
-            <span className="absolute inset-0 animate-pulse-ring rounded-full bg-lime" />
-            <PlayIcon className="h-6 w-6 translate-x-0.5" />
-          </span>
-        </div>
+      {isVideo ? (
+        !playing && (
+          <div className="absolute inset-0 grid place-items-center">
+            <span className="relative grid h-16 w-16 place-items-center rounded-full bg-lime text-forest-800">
+              <PlayIcon className="h-6 w-6 translate-x-0.5" />
+            </span>
+          </div>
+        )
+      ) : (
+        play && (
+          <div className="absolute inset-0 grid place-items-center">
+            <span className="relative grid h-16 w-16 place-items-center rounded-full bg-lime text-forest-800 transition group-hover:scale-105">
+              <span className="absolute inset-0 animate-pulse-ring rounded-full bg-lime" />
+              <PlayIcon className="h-6 w-6 translate-x-0.5" />
+            </span>
+          </div>
+        )
       )}
 
       <div className="absolute left-4 top-4 flex items-center gap-2">
@@ -77,8 +105,21 @@ export function MediaCard({
         <span className="eyebrow text-[0.6rem] text-lime/90">REC</span>
       </div>
 
-      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
         <span className="font-archivo text-xs uppercase tracking-[0.2em] text-cream/55">{label}</span>
+        {isVideo && (
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              setMuted((current) => !current);
+            }}
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest-900/60 text-cream backdrop-blur transition hover:bg-forest-900/80"
+            aria-label={muted ? "Ativar som" : "Silenciar vídeo"}
+          >
+            {muted ? <VolumeOffIcon className="h-4 w-4" /> : <VolumeOnIcon className="h-4 w-4" />}
+          </button>
+        )}
       </div>
     </div>
   );
