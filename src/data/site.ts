@@ -72,14 +72,16 @@ export const TEAM = [
   {
     name: "Bruno Oshima",
     role: "Co-fundador · Head de Performance",
-    handle: "@bruno.otrainer",
+    handle: "@consultoria.moves",
     bio: "Preparador físico especialista em vôlei, com vivência no alto rendimento — incluindo trabalho com atletas de seleção. Une protocolos científicos à leitura individual de cada atleta.",
+    photo: "/assets/team/bruno.jpg",
   },
   {
     name: "Yuri",
     role: "Co-fundador · Preparação Física",
-    handle: "MOVES",
+    handle: "@consultoria.moves",
     bio: "Foco em desempenho esportivo e qualidade de vida. Traduz a avaliação em programação prática, adaptável e sustentável para a rotina de cada aluno.",
+    photo: "/assets/team/yuri.jpg",
   },
 ] as const;
 
@@ -155,4 +157,5 @@ export const TESTIMONIALS = [
   },
 ] as const;
 
-export const INSTAGRAM_URL = "https://instagram.com/bruno.otrainer";
+export const INSTAGRAM_URL = "https://instagram.com/consultoria.moves";
+export const INSTAGRAM_HANDLE = "@consultoria.moves";

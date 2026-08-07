@@ -66,7 +66,13 @@ export function Hero() {
 
         <div className="lg:col-span-5">
           <Reveal delay={200} className="relative">
-            <MediaCard label="Reel · treino híbrido" play tall className="animate-floaty" />
+            <MediaCard
+              label="Reel · treino híbrido"
+              play
+              tall
+              className="animate-floaty"
+              videoSrc="/assets/video/hero-reel.mp4"
+            />
             <div className="absolute -bottom-6 -left-6 hidden rounded-2xl bg-lime px-5 py-4 text-forest-800 shadow-xl sm:block">
               <p className="font-display text-2xl font-extrabold leading-none">VÔLEI</p>
               <p className="mt-1 font-archivo text-[0.62rem] uppercase tracking-[0.18em]">Produto especialista</p>

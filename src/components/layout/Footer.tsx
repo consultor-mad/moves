@@ -1,4 +1,4 @@
-import { INSTAGRAM_URL, NAV_LINKS } from "../../data/site";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL, NAV_LINKS } from "../../data/site";
 import { InstagramIcon } from "../icons";
 import { MovesLogo } from "../brand/MovesLogo";
 import { SignoWatermark } from "../brand/MovesLogo";
@@ -34,7 +34,7 @@ export function Footer() {
             className="mt-8 inline-flex items-center gap-2 text-cream/70 transition hover:text-lime"
           >
             <InstagramIcon className="h-5 w-5" />
-            <span className="font-archivo text-sm">@bruno.otrainer</span>
+            <span className="font-archivo text-sm">{INSTAGRAM_HANDLE}</span>
           </a>
 
           <p className="mt-10 font-archivo text-[0.68rem] uppercase tracking-[0.14em] text-cream/30">

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { INSTAGRAM_URL } from "../../data/site";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "../../data/site";
 import { SignoWatermark } from "../brand/MovesLogo";
 import { EyebrowLine } from "../EyebrowLine";
 import { ArrowIcon, CheckIcon, InstagramIcon } from "../icons";
@@ -69,7 +69,7 @@ export function Contact() {
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-lime/12 text-lime">
                       <InstagramIcon className="h-4 w-4" />
                     </span>
-                    @bruno.otrainer
+                    {INSTAGRAM_HANDLE}
                   </a>
                 </div>
               </div>

@@ -52,7 +52,12 @@ export function Methodology() {
 
         <div className="mt-16 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           <Reveal className="lg:col-span-5">
-            <MediaCard label="Treinamento híbrido em ação" play className="h-full" />
+            <MediaCard
+              label="Treinamento híbrido em ação"
+              play
+              className="h-full"
+              videoSrc="/assets/video/treino-hibrido.mp4"
+            />
           </Reveal>
 
           <Reveal delay={120} className="lg:col-span-7">

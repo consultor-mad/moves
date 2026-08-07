@@ -1,7 +1,42 @@
+import { useState } from "react";
 import { BRAND_VALUES, TEAM } from "../../data/site";
 import { InstagramIcon } from "../icons";
 import { SignoWatermark } from "../brand/MovesLogo";
 import { Reveal } from "../Reveal";
+
+function TeamPhoto({ name, photo }: { name: string; photo?: string }) {
+  const [failed, setFailed] = useState(false);
+  const showPhoto = photo && !failed;
+
+  return (
+    <div className="relative grain" style={{ aspectRatio: "3 / 4" }}>
+      {showPhoto ? (
+        <img
+          src={photo}
+          alt={name}
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <>
+          <div className="absolute inset-0 bg-gradient-to-br from-forest-600 to-forest-900" />
+          <SignoWatermark opacityClassName="opacity-[0.22] bg-lime" />
+          <div className="absolute inset-0 grid place-items-center">
+            <span className="font-display text-5xl font-extrabold text-lime/80">
+              {name
+                .split(" ")
+                .map((part) => part[0])
+                .join("")}
+            </span>
+          </div>
+          <span className="absolute bottom-3 left-3 font-archivo text-[0.6rem] uppercase tracking-[0.18em] text-cream/70">
+            Foto · {name.split(" ")[0]}
+          </span>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function Team() {
   return (
@@ -46,21 +81,7 @@ export function Team() {
             <Reveal key={member.name} delay={110 * index}>
               <div className="group flex flex-col gap-6 rounded-2xl border border-forest-800/10 bg-white p-6 transition hover:shadow-xl sm:flex-row">
                 <div className="relative w-full shrink-0 overflow-hidden rounded-xl sm:w-44">
-                  <div className="relative grain" style={{ aspectRatio: "3 / 4" }}>
-                    <div className="absolute inset-0 bg-gradient-to-br from-forest-600 to-forest-900" />
-                    <SignoWatermark opacityClassName="opacity-[0.22] bg-lime" />
-                    <div className="absolute inset-0 grid place-items-center">
-                      <span className="font-display text-5xl font-extrabold text-lime/80">
-                        {member.name
-                          .split(" ")
-                          .map((part) => part[0])
-                          .join("")}
-                      </span>
-                    </div>
-                    <span className="absolute bottom-3 left-3 font-archivo text-[0.6rem] uppercase tracking-[0.18em] text-cream/70">
-                      Foto · {member.name.split(" ")[0]}
-                    </span>
-                  </div>
+                  <TeamPhoto name={member.name} photo={member.photo} />
                 </div>
 
                 <div className="flex flex-col">
