@@ -2,7 +2,7 @@ export const NAV_LINKS = [
   ["Início", "#inicio"],
   ["Metodologia", "#metodologia"],
   ["Quem Somos", "#quem-somos"],
-  ["Produtos", "#produtos"],
+  ["Planos", "#produtos"],
   ["Contato", "#contato"],
 ] as const;
 
@@ -92,47 +92,41 @@ export const BRAND_VALUES = [
   "Personalização",
 ] as const;
 
-export const PRODUCTS = [
+export const PLAN_FEATURES = [
+  "Avaliação e reavaliação completas por vídeo",
+  "Treino híbrido personalizado (musculação + funcional)",
+  "Programação ajustada toda semana",
+  "Personal digital dedicado",
+  "Suporte direto por mensagem",
+] as const;
+
+export const PAYMENT_PLANS = [
   {
-    name: "Start",
-    price: "100",
-    tagline: "Entrada",
-    description:
-      "Comece com método. Programação adaptada e acompanhamento digital para sair do zero com direção.",
-    features: [
-      "Treino híbrido personalizado",
-      "Ajuste mensal da programação",
-      "Suporte por mensagem",
-    ],
+    name: "Trimestral",
+    tagline: "Flexível",
+    monthlyPrice: "210",
+    installments: "3x de R$ 210,00",
+    total: "R$ 630,00",
+    description: "Ideal para testar o método com um compromisso curto.",
     featured: false,
   },
   {
-    name: "Performance",
-    price: "200",
-    tagline: "Mais escolhido",
-    description:
-      "O carro-chefe. Avaliação completa, ajuste semanal e um personal digital acompanhando cada passo.",
-    features: [
-      "Avaliação e reavaliação completas por vídeo",
-      "Programação ajustada toda semana",
-      "Personal digital dedicado",
-      "Kit de boas-vindas físico (faixas + carta)",
-    ],
+    name: "Semestral",
+    tagline: "Equilibrado",
+    monthlyPrice: "195",
+    installments: "6x de R$ 195,00",
+    total: "R$ 1.170,00",
+    description: "Tempo suficiente para ver e sentir a evolução de verdade.",
+    featured: false,
+  },
+  {
+    name: "Anual",
+    tagline: "Melhor custo-benefício",
+    monthlyPrice: "180",
+    installments: "12x de R$ 180,00",
+    total: "R$ 2.160,00",
+    description: "A menor mensalidade, com acompanhamento contínuo o ano inteiro.",
     featured: true,
-  },
-  {
-    name: "Elite",
-    price: "300",
-    tagline: "Máxima dedicação",
-    description:
-      "A experiência completa, com conteúdos exclusivos e prioridade total no acompanhamento.",
-    features: [
-      "Tudo do Performance",
-      "Conteúdos exclusivos (e-books e vídeos)",
-      "Kit premium",
-      "Prioridade no suporte",
-    ],
-    featured: false,
   },
 ] as const;
 
