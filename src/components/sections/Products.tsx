@@ -8,44 +8,47 @@ export function Products() {
   return (
     <section id="produtos" className="relative py-24 md:py-32">
       <div className="container-x">
-        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <Reveal>
-              <div className="flex items-center gap-3 text-lime">
-                <span className="eyebrow">Planos</span>
-                <EyebrowLine />
-              </div>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <h2 className="display mt-5 text-[clamp(2rem,5vw,3.5rem)]">
-                Um só plano.
-                <br />
-                Você escolhe o <span className="text-lime">ritmo.</span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <p className="mt-6 max-w-xl leading-relaxed text-cream/65">
-                Mesma consultoria completa, mesmo acompanhamento — a única diferença é o prazo de compromisso. Quanto
-                maior o prazo, menor a mensalidade.
-              </p>
-            </Reveal>
-          </div>
-
-          <Reveal delay={140}>
-            <div className="flex items-center gap-3 rounded-full border border-lime/20 bg-lime/[0.06] px-5 py-3">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-lime font-display text-sm font-extrabold text-forest-800">
-                V
-              </span>
-              <span className="font-archivo text-xs uppercase tracking-[0.12em] text-cream/80">
-                Vôlei · produto especialista
-              </span>
+        <div className="max-w-2xl">
+          <Reveal>
+            <div className="flex items-center gap-3 text-lime">
+              <span className="eyebrow">Planos</span>
+              <EyebrowLine />
             </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <h2 className="display mt-5 text-[clamp(2rem,5vw,3.5rem)]">
+              Um só plano.
+              <br />
+              Você escolhe o <span className="text-lime">ritmo.</span>
+            </h2>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <p className="mt-6 max-w-xl leading-relaxed text-cream/65">
+              Mesma consultoria completa, mesmo acompanhamento — a única diferença é o prazo de compromisso. Quanto
+              maior o prazo, menor a mensalidade.
+            </p>
           </Reveal>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <Reveal delay={160}>
+          <div className="mt-10 rounded-2xl border border-lime/15 bg-forest-900/40 p-6 md:p-8">
+            <span className="eyebrow text-lime/70">Incluso em todos os planos</span>
+            <ul className="mt-5 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PLAN_FEATURES.map((feature) => (
+                <li key={feature} className="flex items-start gap-3 text-sm">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-lime/15 text-lime">
+                    <CheckIcon className="h-3 w-3" />
+                  </span>
+                  <span className="text-cream/80">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {PAYMENT_PLANS.map((plan, index) => (
             <Reveal key={plan.name} delay={100 * index}>
               <div
@@ -89,24 +92,9 @@ export function Products() {
                   {plan.installments} · total {plan.total}
                 </p>
 
-                <p className={`relative mt-4 text-sm leading-relaxed ${plan.featured ? "text-forest-700/85" : "text-cream/60"}`}>
+                <p className={`relative mt-4 flex-1 text-sm leading-relaxed ${plan.featured ? "text-forest-700/85" : "text-cream/60"}`}>
                   {plan.description}
                 </p>
-
-                <ul className="relative mt-6 flex flex-1 flex-col gap-3">
-                  {PLAN_FEATURES.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3 text-sm">
-                      <span
-                        className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full ${
-                          plan.featured ? "bg-forest-800 text-lime" : "bg-lime/15 text-lime"
-                        }`}
-                      >
-                        <CheckIcon className="h-3 w-3" />
-                      </span>
-                      <span className={plan.featured ? "text-forest-800" : "text-cream/80"}>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
 
                 <a
                   href="#contato"
