@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suporte | MOVES</title>
+  <meta name="description" content="Ajuda com o aplicativo MOVES: código de acesso, planos e pagamento, exclusão de conta e como falar com a equipe." />
+  <link rel="icon" type="image/png" href="/assets/moves-signo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#15241A; --deep:#0E1A12; --surface:#1D3022; --lime:#CBE465; --ink:#F4F1F0; --ink2:rgba(244,241,240,.78); --line:rgba(244,241,240,.14); }
+    * { box-sizing:border-box; margin:0; }
+    body { background:var(--bg); color:var(--ink); font:400 16px/1.7 Montserrat, system-ui, sans-serif; padding:0 max(20px, env(safe-area-inset-left)); }
+    header, main, footer { max-width:760px; margin:0 auto; }
+    header { padding:28px 0 8px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    header img { height:26px; display:block; }
+    header a.back { color:var(--lime); font-weight:600; font-size:14px; text-decoration:none; }
+    h1 { font:800 clamp(28px,6vw,40px)/1.15 Archivo, sans-serif; text-transform:uppercase; margin:28px 0 8px; }
+    h2 { font:700 20px/1.3 Archivo, sans-serif; color:var(--lime); margin:40px 0 12px; }
+    p, li { color:var(--ink2); }
+    a { color:var(--lime); }
+    .lead { font-size:17px; }
+    .contacts { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:20px; }
+    .card { padding:18px; border-radius:18px; background:var(--surface); border:1px solid var(--line); }
+    .card b { display:block; color:var(--ink); margin-bottom:4px; }
+    details { border-bottom:1px solid var(--line); padding:4px 0; }
+    summary { cursor:pointer; padding:14px 0; font-weight:600; color:var(--ink); list-style:none; display:flex; justify-content:space-between; gap:12px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:var(--lime); font-size:22px; line-height:1; }
+    details[open] summary::after { content:"–"; }
+    details p { padding:0 0 16px; }
+    mark.pend { background:#F5FF90; color:#15241A; padding:1px 6px; border-radius:6px; font-weight:600; }
+    footer { padding:48px 0 40px; color:var(--ink2); font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/"><img src="/assets/moves-logo.png" alt="MOVES" /></a>
+    <a class="back" href="/">Voltar ao site</a>
+  </header>
+
+  <main>
+    <h1>Suporte</h1>
+    <p class="lead">Precisa de ajuda com o aplicativo MOVES? Veja as respostas abaixo ou fale com a gente.</p>
+
+    <div class="contacts">
+      <div class="card"><b>E-mail</b><a href="mailto:suporte@consultoriamoves.com.br">suporte@consultoriamoves.com.br</a></div>
+      <div class="card"><b>WhatsApp</b><mark class="pend">[WHATSAPP DA MOVES]</mark></div>
+      <div class="card"><b>Instagram</b><a href="https://instagram.com/consultoria.moves">@consultoria.moves</a></div>
+    </div>
+    <p style="margin-top:14px;font-size:14px;">Atendimento: <mark class="pend">[DIAS E HORÁRIOS]</mark>. Respondemos em até <mark class="pend">[1 dia útil]</mark>.</p>
+
+    <h2>Perguntas frequentes</h2>
+
+    <details>
+      <summary>Não recebi o código de acesso</summary>
+      <p>Confira se digitou o e-mail certo e olhe a caixa de spam ou lixo eletrônico. O código chega em poucos instantes e vale por pouco tempo. Se expirou, volte ao app e peça outro. Se mesmo assim não chegar, escreva para o suporte informando o e-mail que você usou.</p>
+    </details>
+    <details>
+      <summary>Como contrato ou renovo meu plano?</summary>
+      <p>No app, abra <b>Serviços</b> e toque em <b>Renovar ou trocar de plano</b>. Escolha o Plano Trimestral, Semestral ou Anual, aceite o termo de adesão e siga para o pagamento. O pagamento é feito por cartão de crédito, em uma página segura. O app não guarda os dados do seu cartão.</p>
+    </details>
+    <details>
+      <summary>Meu pagamento não foi aprovado ou está em atraso</summary>
+      <p>Tente outro cartão ou confira o limite com o seu banco. Se a parcela estiver em atraso, fale com a gente. Depois que o plano vence, o acesso ao treino continua por <mark class="pend">[7]</mark> dias. Passado esse prazo, você ainda vê o seu histórico, mas os treinos novos ficam bloqueados até a renovação.</p>
+    </details>
+    <details>
+      <summary>Meu treino não aparece</summary>
+      <p>O treino é publicado pelo seu treinador depois que você conclui o cadastro e o plano está ativo. Se já fez as duas coisas e ainda não vê o treino, fale com o suporte.</p>
+    </details>
+    <details>
+      <summary>Como altero meus dados ou meu objetivo?</summary>
+      <p>Na aba <b>Conta</b> você atualiza seus dados e responde de novo os formulários. O objetivo é ajustado com o seu treinador.</p>
+    </details>
+    <details>
+      <summary>Como falo com um profissional parceiro (pilates, nutrição, psicologia)?</summary>
+      <p>Na aba <b>Serviços</b>, toque no perfil do profissional e use <b>Chamar no WhatsApp</b>. Valores, horários e pagamento são combinados direto com ele.</p>
+    </details>
+    <details>
+      <summary>Como excluo minha conta e meus dados?</summary>
+      <p>No app, abra <b>Conta</b> e toque em <b>Excluir minha conta</b>. Seus dados pessoais, de saúde e de treino são apagados e isso não pode ser desfeito. Você também pode pedir pelo e-mail <a href="mailto:privacidade@consultoriamoves.com.br">privacidade@consultoriamoves.com.br</a>. Saiba mais na <a href="/privacidade/">Política de Privacidade</a>.</p>
+    </details>
+    <details>
+      <summary>Encontrei um erro no aplicativo</summary>
+      <p>Escreva para o suporte contando o que aconteceu, em que tela e, se puder, o modelo do seu celular. Um print ajuda muito.</p>
+    </details>
+  </main>
+
+  <footer>© MOVES · Consultoria de preparação física · <a href="/privacidade/">Política de Privacidade</a></footer>
+</body>
+</html>
