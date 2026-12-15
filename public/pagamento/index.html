@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>MOVES · Pagamento</title>
+    <link rel="icon" type="image/png" href="/assets/moves-signo.png" />
+    <!--
+      Página para onde o Asaas devolve o aluno depois do checkout do app (CHECKOUT_RETURN_URL).
+      O endereço chega como /pagamento/?pagamento=ok | cancelado | expirado.
+      O botão abre o app pelo link moves://pagamento, que fecha a janela de pagamento.
+      Quem confirma o pagamento é o webhook no servidor, nunca esta página.
+    -->
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(120% 80% at 100% 0%, #273c2e 0%, #0e1a12 60%) #0e1a12;
+        color: #f4f1f0;
+        font-family: Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      main { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+      img { width: 190px; height: auto; margin-bottom: 18px; }
+      h1 { font-size: 26px; line-height: 1.2; }
+      p { font-size: 15px; line-height: 1.55; color: rgba(244, 241, 240, 0.78); }
+      a.voltar {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 17px 24px;
+        border-radius: 999px;
+        background: #cbe465;
+        color: #15241a;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      a.voltar:focus-visible { outline: 3px solid #f5ff90; outline-offset: 3px; }
+      small { font-size: 13px; color: rgba(244, 241, 240, 0.6); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/assets/moves-logo.png" alt="MOVES" />
+      <h1 id="titulo">Volte ao app da MOVES</h1>
+      <p id="texto">Toque no botão abaixo para continuar no aplicativo.</p>
+      <a class="voltar" id="voltar" href="moves://pagamento">Voltar ao app</a>
+      <small>Se nada acontecer, feche esta janela para voltar ao app.</small>
+    </main>
+    <script>
+      (function () {
+        // Textos fixos: nada do endereço é escrito na página.
+        var estados = {
+          ok: ["Pagamento recebido", "Assim que o cartão for confirmado, o seu plano é liberado no app. Costuma levar poucos minutos."],
+          cancelado: ["Pagamento não concluído", "Você pode voltar ao app e tentar de novo quando quiser."],
+          expirado: ["O link de pagamento expirou", "Volte ao app e escolha o plano de novo para gerar outro link."],
+        };
+        var chave = new URLSearchParams(location.search).get("pagamento");
+        if (!Object.prototype.hasOwnProperty.call(estados, chave)) return;
+        document.getElementById("titulo").textContent = estados[chave][0];
+        document.getElementById("texto").textContent = estados[chave][1];
+        var link = "moves://pagamento?pagamento=" + chave;
+        document.getElementById("voltar").href = link;
+        // No celular, tenta voltar sozinho; se o navegador não deixar, fica o botão.
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+          setTimeout(function () { location.href = link; }, 900);
+        }
+      })();
+    </script>
+  </body>
+</html>
