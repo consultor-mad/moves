@@ -51,7 +51,7 @@
 
     <h2>2. Quais dados coletamos</h2>
     <div class="tablewrap"><table>
-      <tr><th>Conta</th><td>Nome, e-mail, telefone e data de nascimento. O acesso é por código enviado ao seu e-mail, sem senha.</td></tr>
+      <tr><th>Conta</th><td>Nome, e-mail, telefone e data de nascimento. O acesso é por e-mail e senha; um código enviado ao e-mail confirma a conta e serve para recuperar o acesso.</td></tr>
       <tr><th>Foto de perfil</th><td>Opcional. A foto que você escolher na galeria do aparelho; o app não usa a câmera nem acessa as outras fotos. Você pode trocar ou remover quando quiser em <strong>Conta</strong>.</td></tr>
       <tr><th>Perfil e objetivos</th><td>Objetivo, rotina, dias e local de treino, tempo disponível, nível de experiência.</td></tr>
       <tr><th>Dados físicos e de saúde</th><td>Peso, altura e medidas, lesões, dores, condições de saúde e observações que você informar no formulário de saúde e rotina. São <strong>dados pessoais sensíveis</strong>.</td></tr>
@@ -88,7 +88,7 @@
     <p>Para o app funcionar, contratamos serviços que tratam dados em nosso nome, sob contrato e só para esta finalidade:</p>
     <ul>
       <li><strong>Supabase</strong>: banco de dados, login e arquivos (servidores em São Paulo, Brasil <mark class="pend">[CONFIRMAR a região do projeto de produção]</mark>).</li>
-      <li><strong>Resend</strong>: envio do e-mail com o código de acesso e do convite das calls (com nome, e-mail e horário).</li>
+      <li><strong>Resend</strong>: envio dos e-mails com o código de acesso e do convite das calls (com nome, e-mail e horário).</li>
       <li><strong>Asaas</strong>: processamento dos pagamentos por cartão de crédito.</li>
       <li><strong>Apple e Google</strong>: distribuição do app e entrega de notificações.</li>
       <li><strong>Cloudflare</strong>: hospedagem do site e recebimento de e-mails do domínio.</li>
@@ -111,7 +111,7 @@
     <h2>11. Como protegemos</h2>
     <ul>
       <li>Conexão criptografada entre o app e os servidores.</li>
-      <li>Login por código de uso único, sem senha para vazar.</li>
+      <li>A senha é guardada de forma cifrada (nem a MOVES consegue lê-la), e o e-mail é confirmado por código de uso único.</li>
       <li>Cada pessoa só enxerga os próprios dados; treinadores só veem os alunos que acompanham. Dados de saúde só são visíveis para você, para o seu treinador e para a administração da MOVES.</li>
       <li>Em caso de incidente que possa causar risco a você, avisaremos você e a ANPD, como a lei determina.</li>
     </ul>
