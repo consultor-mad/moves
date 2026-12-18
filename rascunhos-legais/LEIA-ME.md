@@ -17,8 +17,8 @@ com `index.html` no final (ex.: `https://consultoriamoves.com.br/termos/index.ht
 e os links entre as páginas já fazem.
 
 ## Campos em aberto
-- Razão social, CNPJ e endereço da empresa; data de vigência.
-- Nomes e registro no CREF dos responsáveis técnicos.
+- Data de vigência (a razão social, o CNPJ e o endereço já estão preenchidos).
+- Registro da empresa no CREF4/SP (número, ou remover a frase dos Termos se não for exigido).
 - WhatsApp da MOVES, dias e horários de atendimento, prazos de resposta.
 - **Cancelamento depois dos 7 dias:** há reembolso proporcional? Com multa? (Termos, seção 7.)
 - Prazos: exclusão de dados (30 dias?), renovação de backups, resposta a pedidos (15 dias?),
